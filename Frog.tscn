@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://cj76ydh8boc83"]
+
+[ext_resource type="Texture2D" uid="uid://bdf8hdg1k7j50" path="res://Sunny-land-files/Sunny-land-files/Assets/Characters/frog/Sprites/idle/frog-idle-1.png" id="1_n5nrq"]
+[ext_resource type="Script" uid="uid://bey0yuyyyls0c" path="res://frog.gd" id="1_o57g7"]
+[ext_resource type="Texture2D" uid="uid://bopvlxp4dxbd3" path="res://Sunny-land-files/Sunny-land-files/Assets/Characters/frog/Sprites/idle/frog-idle-2.png" id="2_o57g7"]
+[ext_resource type="Texture2D" uid="uid://b4c4v45r2fcbo" path="res://Sunny-land-files/Sunny-land-files/Assets/Characters/frog/Sprites/idle/frog-idle-3.png" id="3_2qd4t"]
+[ext_resource type="Texture2D" uid="uid://b61aj0ygc2pcg" path="res://Sunny-land-files/Sunny-land-files/Assets/Characters/frog/Sprites/idle/frog-idle-4.png" id="4_3k64a"]
+[ext_resource type="Texture2D" uid="uid://c25p0k5n3l00c" path="res://Sunny-land-files/Sunny-land-files/Assets/Characters/frog/Spritesheets/frog-jump.png" id="6_qwm1u"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2qd4t"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ef6ds"]
+atlas = ExtResource("6_qwm1u")
+region = Rect2(0, 0, 35, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1bd3e"]
+atlas = ExtResource("6_qwm1u")
+region = Rect2(35, 0, 35, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jgug4"]
+atlas = ExtResource("6_qwm1u")
+region = Rect2(70, 0, 35, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fvhkc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_n5nrq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_o57g7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_2qd4t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_3k64a")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ef6ds")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1bd3e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jgug4")
+}],
+"loop": true,
+"name": &"Jump",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3k64a"]
+radius = 3.1622777
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n5nrq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o57g7"]
+size = Vector2(28, 14)
+
+[node name="Frog" type="CharacterBody2D" unique_id=697175582]
+script = ExtResource("1_o57g7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=575321576]
+shape = SubResource("RectangleShape2D_2qd4t")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=818827301]
+sprite_frames = SubResource("SpriteFrames_fvhkc")
+animation = &"Idle"
+
+[node name="PlayerDetection" type="Area2D" parent="." unique_id=1392194327]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetection" unique_id=790401541]
+shape = SubResource("CircleShape2D_3k64a")
+
+[node name="PlayerDeath" type="Area2D" parent="." unique_id=526223738]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDeath" unique_id=1084644420]
+shape = SubResource("RectangleShape2D_n5nrq")
+
+[node name="PlayerCollision" type="Area2D" parent="." unique_id=618206840]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerCollision" unique_id=1896755770]
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_o57g7")
+
+[connection signal="body_entered" from="PlayerDetection" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="PlayerDetection" to="." method="_on_area_2d_body_exited"]
+[connection signal="body_entered" from="PlayerDeath" to="." method="_on_player_death_body_entered"]
+[connection signal="body_entered" from="PlayerDeath" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="PlayerDeath" to="." method="_on_area_2d_body_exited"]
+[connection signal="area_entered" from="PlayerCollision" to="." method="_on_player_collision_area_entered"]

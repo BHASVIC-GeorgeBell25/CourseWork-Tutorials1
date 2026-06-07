@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://mqod3j8pfwnt"]
+
+[ext_resource type="Script" uid="uid://byqhkkbm5l4rf" path="res://main.gd" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://b47hrg7ot2dde" path="res://bg.tscn" id="2_0xm2m"]
+
+[node name="Main" type="Node2D" unique_id=565603125]
+script = ExtResource("1_ig7tw")
+
+[node name="Play" type="Button" parent="." unique_id=154940011]
+offset_left = 355.0
+offset_top = 77.0
+offset_right = 612.0
+offset_bottom = 213.0
+text = "Play"
+
+[node name="Quit" type="Button" parent="." unique_id=1135633026]
+offset_left = 358.0
+offset_top = 381.0
+offset_right = 610.0
+offset_bottom = 516.0
+text = "Quit"
+
+[node name="BG" parent="." unique_id=1375608081 instance=ExtResource("2_0xm2m")]
+
+[connection signal="pressed" from="Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Quit" to="." method="_on_quit_pressed"]

@@ -1,0 +1,168 @@
+[gd_scene format=3 uid="uid://cjqfulm3w0mec"]
+
+[ext_resource type="Script" uid="uid://y1qw0ws2aemu" path="res://Player/player.gd" id="1_3mea3"]
+[ext_resource type="Texture2D" uid="uid://cn8rik6b7tv4x" path="res://Sunny-land-files/Sunny-land-files/Assets/Characters/Foxy/Sprites/hurt/player-hurt-1.png" id="2_7v5gs"]
+[ext_resource type="Texture2D" uid="uid://mkmqka5d64x3" path="res://Sunny-land-files/Sunny-land-files/Assets/Characters/Foxy/Sprites/hurt/player-hurt-2.png" id="3_8sa4y"]
+[ext_resource type="Texture2D" uid="uid://dt2bvo4feix7f" path="res://Sunny-land-files/Sunny-land-files/Assets/Characters/Foxy/Sprites/idle/player-idle-1.png" id="4_3nb2p"]
+[ext_resource type="Texture2D" uid="uid://b6mvgttiqyo6n" path="res://Sunny-land-files/Sunny-land-files/Assets/Characters/Foxy/Sprites/idle/player-idle-2.png" id="5_d7xyo"]
+[ext_resource type="Texture2D" uid="uid://cgy3ntunmgy1w" path="res://Sunny-land-files/Sunny-land-files/Assets/Characters/Foxy/Sprites/idle/player-idle-3.png" id="6_evw08"]
+[ext_resource type="Texture2D" uid="uid://b2rdbjgbcdv72" path="res://Sunny-land-files/Sunny-land-files/Assets/Characters/Foxy/Sprites/idle/player-idle-4.png" id="7_roy6y"]
+[ext_resource type="Texture2D" uid="uid://jir4xtusqwr" path="res://Sunny-land-files/Sunny-land-files/Assets/Characters/Foxy/Sprites/jump/player-jump-1.png" id="8_u5tep"]
+[ext_resource type="Texture2D" uid="uid://dpb7ov28y76s" path="res://Sunny-land-files/Sunny-land-files/Assets/Characters/Foxy/Sprites/jump/player-jump-2.png" id="9_ps8ct"]
+[ext_resource type="Texture2D" uid="uid://b6vt01d8rckw8" path="res://Sunny-land-files/Sunny-land-files/Assets/Characters/Foxy/Sprites/run/player-run-1.png" id="10_7uipr"]
+[ext_resource type="Texture2D" uid="uid://do2sy5l4s4oud" path="res://Sunny-land-files/Sunny-land-files/Assets/Characters/Foxy/Sprites/run/player-run-2.png" id="11_yifbt"]
+[ext_resource type="Texture2D" uid="uid://d3msgpnlw8oom" path="res://Sunny-land-files/Sunny-land-files/Assets/Characters/Foxy/Sprites/run/player-run-3.png" id="12_s0mko"]
+[ext_resource type="Texture2D" uid="uid://c84r4qo4667k4" path="res://Sunny-land-files/Sunny-land-files/Assets/Characters/Foxy/Sprites/run/player-run-4.png" id="13_hqjia"]
+[ext_resource type="Texture2D" uid="uid://c0e7nuc7yyyug" path="res://Sunny-land-files/Sunny-land-files/Assets/Characters/Foxy/Sprites/run/player-run-5.png" id="14_x70vp"]
+[ext_resource type="Texture2D" uid="uid://r2uq4kfjg6xr" path="res://Sunny-land-files/Sunny-land-files/Assets/Characters/Foxy/Sprites/run/player-run-6.png" id="15_wo5nf"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_croik"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bgaaw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_7v5gs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_8sa4y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_3nb2p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_d7xyo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_evw08")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_roy6y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_u5tep")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_ps8ct")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_7uipr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_yifbt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_s0mko")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_hqjia")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_x70vp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_wo5nf")
+}],
+"loop": true,
+"name": &"Death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_3nb2p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_d7xyo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_evw08")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_roy6y")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_3nb2p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_d7xyo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_evw08")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_roy6y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_u5tep")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_ps8ct")
+}],
+"loop": true,
+"name": &"Jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_3nb2p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_d7xyo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_evw08")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_roy6y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_u5tep")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_ps8ct")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_7uipr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_yifbt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_s0mko")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_hqjia")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_x70vp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_wo5nf")
+}],
+"loop": true,
+"name": &"Run",
+"speed": 5.0
+}]
+
+[node name="Player" type="CharacterBody2D" unique_id=71322883]
+script = ExtResource("1_3mea3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1293354991]
+shape = SubResource("CapsuleShape2D_croik")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=21342078]
+sprite_frames = SubResource("SpriteFrames_bgaaw")
+animation = &"Run"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=874740733]
+zoom = Vector2(1.6, 1.6)
+limit_left = 0
+limit_top = 0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=812478822]
+root_node = NodePath("")
